@@ -8,38 +8,54 @@ func Example_main(){
 	// Hello world
 }
 
-func TestGreet_English(t *testing.T){
-	lang := language("en")
-	want := "Hello world"
-
-	got := greet(lang)
-
-	if got != want {
-		//mark this test as failed
-		t.Errorf("expected: %q, got: %q", want, got)
+func TestGreet(t *testing.T){
+	type testCase struct{
+		lang language
+		want string
 	}
-}
-
-func TestGreet_French(t *testing.T){
-	lang := language("fr")
-	want := "Bonjour le monde"
-
-	got := greet(lang)
-
-	if got != want {
-		//mark this test as failed
-		t.Errorf("expected: %q, got: %q", want, got)
-	}
-}
-
-func TestGreet_Akkadian(t *testing.T){
-	lang := language("akk")
-	want := ""
 	
-	got := greet(lang)
+	var tests = map[string]testCase{
+		"English": {
+			lang: "en",
+			want: "Hello world",
+		},
+		"French": {
+			lang: "fr",
+			want: "Bonjour le monde",
+		},
+		"Akkadian, not supported": {
+			lang: "akk",
+			want: `unsupported language: "akk"`,
+		},
+		"Greek": {
+			lang: "el",
+			want: "Χαίρετε Κόσμε",
+		},
+		"Hebrew": {
+			lang: "he",
+			want: "םלוע םולש",
+		},
+		"Vietnamse": {
+			lang: "vi",
+			want: "Xin chào Thế Giới",
+		},
+		"Urbus": {
+			lang: "ur",
+			want: "ایند ولیہ",
+		},
+		"Empty": {
+			lang: "",
+			want: `unsupported language: ""`,
+		},
+	}
 
-	if got != want {
-		//mark this test as failed
-		t.Errorf("expected: %q, got: %q", want, got)
+	for name, tc := range tests{
+		t.Run(name, func(t *testing.T){
+			got := greet(tc.lang)
+
+			if got != tc.want {
+				t.Errorf("expected: %q, got %q", tc.want, got)
+			}
+		})
 	}
 }
