@@ -39,7 +39,7 @@ func TestGreet(t *testing.T){
 			lang: "vi",
 			want: "Xin chào Thế Giới",
 		},
-		"Urbus": {
+		"Urdu": {
 			lang: "ur",
 			want: "ایند ولیہ",
 		},
