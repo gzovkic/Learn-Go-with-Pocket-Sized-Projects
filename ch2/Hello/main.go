@@ -26,6 +26,7 @@ var phrasebook = map[language] string{
 	"he": "םלוע םולש",
 	"ur": "ایند ولیہ",
 	"vi": "Xin chào Thế Giới",
+	"de": "Hallo welt",
 }
 
 func greet(l language) string{
