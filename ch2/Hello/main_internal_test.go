@@ -47,6 +47,10 @@ func TestGreet(t *testing.T){
 			lang: "",
 			want: `unsupported language: ""`,
 		},
+		"Deutsch": {
+			lang: "de",
+			want: "Hallo welt",
+		},
 	}
 
 	for name, tc := range tests{
