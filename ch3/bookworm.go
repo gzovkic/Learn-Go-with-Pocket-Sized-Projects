@@ -1,6 +1,9 @@
 package main
 
-import "os"
+import (
+	"encoding/json"
+	"os"
+)
 
 type Bookworm struct {
 
@@ -15,12 +18,18 @@ type Book struct {
 }
 
 func loadBookworms(filePath string) ([]Bookworm, error) {
-	
 	f, err := os.Open(filePath)
 	if err != nil{
 		return nil, err
 	}
 	defer f.Close()
 
-	return (nil, nil)
+	var bookworms []Bookworm
+
+	err = json.NewDecoder(f).Decode(&bookworms)
+	if err != nil {
+		return nil, err
+	}
+
+	return bookworms, nil
 }
