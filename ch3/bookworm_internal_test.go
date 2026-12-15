@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"reflect"
+	"testing"
+)
 
 var (
 	handmaidsTale	= Book{Author: "Margaret Atwood", Title: "The Handmaid's Tale"}
@@ -90,6 +93,12 @@ func TestBookworm(t *testing.T){
 			if !equalBookworms(t, got, tc.want){
 				t.Errorf("expected %q, got %q", tc.want, got )
 			}
+
+			// is the same but slow but works 
+			if !reflect.DeepEqual(got, tc.want){
+				t.Errorf("expected %q, got %q", tc.want, got )
+			}
+
 		})
 	}
 }	
