@@ -37,17 +37,17 @@ func TestBookworm(t *testing.T){
 			wantErr: true,
 		},
 	}
-	for name, bw := range tests{
+	for name, tc := range tests{
 		t.Run(name, func(t *testing.T){
-			_ , err := loadBookworms(bw.bookwormsFile)
+			_ , err := loadBookworms(tc.bookwormsFile)
 
-			if bw.wantErr{
+			if tc.wantErr{
 				if err == nil {
 					t.Errorf("expected error, got nothing")
 				}
 			}
 
-			if !bw.wantErr{
+			if !tc.wantErr{
 				if err != nil{
 					t.Errorf("expected no error, got error")
 				}
