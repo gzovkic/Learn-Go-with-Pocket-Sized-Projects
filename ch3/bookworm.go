@@ -34,6 +34,17 @@ func loadBookworms(filePath string) ([]Bookworm, error) {
 	return bookworms, nil
 }
 
+func booksCount(bookworms []Bookworm) map[Book]uint{
+
+	count := make(map[Book]uint)
+	for _, bw := range bookworms{
+		for _, book := range bw.Books {
+			count[book]++
+		}
+	}
+	return(count)
+}
+
 func findCommonBooks(bookworms []Bookworm) []Book{
 	return nil
 }
