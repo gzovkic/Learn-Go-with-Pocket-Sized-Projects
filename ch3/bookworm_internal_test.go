@@ -1,0 +1,63 @@
+package main
+
+import "testing"
+
+var (
+	handmaidsTale = Book {
+		Author: "Margaret Atwood", Title: "The Handmaid's Tale",
+	}
+	oryxAndCrake = Book {
+		Author: "Margaret Atwood", Title: "Oryx and Crake",
+	}
+)
+
+func TestBookworm(t *testing.T){
+
+	type testCase struct {
+		bookwormsFile	string
+		want			[]Bookworm
+		wantErr		bool
+	}	
+
+	tests := map[string]testCase{
+		"file exists": {
+			bookwormsFile: "testdata/bookworms.json",
+			want: []Bookworm {
+				{Name: "Fadi", Books: []Book{handmaidsTale, theBellJar}},
+				{Name: "Peggy", Books: []Book{oryxAndCrake, handmaidsTale, janeEyre}},
+			},
+			wantErr: false,
+		},
+		"file doesn't exists": {
+			bookwormsFile: "testdata/nothing_here.json",
+			want: nil,
+			wantErr: true,
+		},
+		"invalid JSON": {
+			bookwormsFile: "testdata/invalid.json",
+			want: nil,
+			wantErr: true,
+		},
+	}
+	for name, bw := range tests{
+		t.Run(name, func(t *testing.T){
+			_ , err := loadBookworms(bw.bookwormsFile)
+
+			if bw.wantErr{
+				if err == nil {
+					t.Errorf("expected error, got nothing")
+				}
+			}
+
+			if !bw.wantErr{
+				if err != nil{
+					t.Errorf("expected no error, got error")
+				}
+			}
+
+		})
+	}
+}	
+
+
+
