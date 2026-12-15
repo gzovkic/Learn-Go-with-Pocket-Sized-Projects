@@ -9,6 +9,40 @@ var (
 	janeEyre		= Book{Author: "Charlotte Brontë", Title: "Jane Eyre"}
 )
 
+func equalBooks(t *testing.T, books, target []Book) bool {
+	t.Helper()
+
+	if len(books) != len(target){
+		return false
+	}
+
+	for i := range books {
+		if books[i] != target[i] {
+			return false
+		}
+	}
+	return true
+}
+
+func equalBookworms(t *testing.T, bookworms, target []Bookworm) bool {
+	t.Helper()
+
+	if len(bookworms) != len(target) {
+		return false
+	}
+	
+	for i := range bookworms{
+		if bookworms[i].Name != target[i].Name {
+			return false
+		}
+		if !equalBooks(t, bookworms[i].Books, target[i].Books) {
+			return false
+		}
+
+	}
+	return true
+}
+
 func TestBookworm(t *testing.T){
 
 	type testCase struct {
@@ -39,7 +73,7 @@ func TestBookworm(t *testing.T){
 	}
 	for name, tc := range tests{
 		t.Run(name, func(t *testing.T){
-			_ , err := loadBookworms(tc.bookwormsFile)
+			got , err := loadBookworms(tc.bookwormsFile)
 
 			if tc.wantErr{
 				if err == nil {
@@ -53,6 +87,9 @@ func TestBookworm(t *testing.T){
 				}
 			}
 
+			if !equalBookworms(t, got, tc.want){
+				t.Errorf("expected %q, got %q", tc.want, got )
+			}
 		})
 	}
 }	
