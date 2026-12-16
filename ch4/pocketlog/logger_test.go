@@ -5,6 +5,15 @@ import (
 	"os"
 )
 
+type testWriter struct{
+	contents string
+}
+
+func (tw *testWriter) Write(p []byte) (n int, err error){
+	tw.contents = tw.contents + string(p)
+	return len(p), nil
+}
+
 func ExampleLogger_Debugf(){
 	debugLogger := pocketlog.New(pocketlog.LevelDebug, os.Stdout)
 	debugLogger.Debugf("Hello, %s", "world")
