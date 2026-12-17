@@ -32,7 +32,7 @@ func (g *Game) ask() []rune {
 	fmt.Println("Enter a %d-character guess:\n", solutionLength)
 
 	for {
-		playerInput, _ = err := g.reader.ReadLine()
+		playerInput, _, err := g.reader.ReadLine()
 		if err != nil {
 			_, _ = fmt.Fprintf(os.Stderr, "Gordle failed to read your guess: %s\n", err.Error())
 			continue
