@@ -1,15 +1,28 @@
 package gordle
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"io"
+)
 
 type Game struct{	
+	reader *bufio.Reader
 }
 
-func New() *Game{
-	g := &Game{}
+func New(playerInput io.Reader) *Game{
+	g := &Game{
+		reader: bufio.NewReader(playerInput),
+	}
 
 	return g
 }
+func (g *Game) Play(){
+	fmt.Println("Welcome to Gordle!")
+
+	fmt.Printf("Enter a guess:\n")
+}
+
 // prints hello world
 func (g *Game) Hello(){
 	fmt.Println("HELLO WORLD")

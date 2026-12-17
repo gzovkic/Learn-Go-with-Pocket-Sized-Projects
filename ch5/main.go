@@ -7,5 +7,6 @@ import (
 func main(){
 	g := gordle.New()
 
-	g.Hello()
+	// g.Hello()
+	g.Play()
 }
